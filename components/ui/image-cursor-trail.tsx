@@ -91,13 +91,27 @@ export function ImageCursorTrail({
           data-index={index}
           data-status="inactive"
           src={item}
-          alt={`gallery-${index}`}
+          alt=""
+          aria-hidden="true"
+          loading="lazy"
+          decoding="async"
           ref={(el) => {
             imagesRef.current[index] = el
           }}
         />
       ))}
       {children}
+
+      {/* Η παραπάνω galleria ενεργοποιείται μόνο με κίνηση ποντικιού/αφή, οπότε δεν
+          είναι προσβάσιμη σε screen readers. Αυτή η λίστα κρατάει το περιεχόμενο
+          διαθέσιμο χωρίς να επηρεάζει την εμφάνιση. */}
+      <ul className="sr-only">
+        {items.map((item, index) => (
+          <li key={item}>
+            <img src={item} alt={`Φωτογραφία δουλειάς Bow Nails #${index + 1}`} />
+          </li>
+        ))}
+      </ul>
     </section>
   )
 }
